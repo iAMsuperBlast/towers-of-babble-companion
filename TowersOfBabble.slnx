@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/TowersOfBabble.Core/TowersOfBabble.Core.csproj" />
+  <Project Path="src/TowersOfBabble.Desktop/TowersOfBabble.Desktop.csproj" />
+  <Project Path="src/TowersOfBabble.Steam/TowersOfBabble.Steam.csproj" />
+  <Project Path="tests/TowersOfBabble.Tests/TowersOfBabble.Tests.csproj" />
+</Solution>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TowersOfBabble.Core/TowersOfBabble.Core.csproj" />
+    <ProjectReference Include="../TowersOfBabble.Steam/TowersOfBabble.Steam.csproj" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="Licenses.Companion" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RuntimeNoticesDirectory)' != ''">
+    <EmbeddedResource Include="$(RuntimeNoticesDirectory)/LICENSE.txt" LogicalName="Licenses.DotNet" />
+    <EmbeddedResource Include="$(RuntimeNoticesDirectory)/ThirdPartyNotices.txt" LogicalName="Licenses.DotNetThirdParty" />
+  </ItemGroup>
+</Project>
