@@ -48,7 +48,7 @@ This is a static audit of the installed managed code combined with observed acti
 Run the probe from the project root. The optional final argument is the number of seconds to poll save metadata. The probe opens data read-only, prints aggregate dictionary and save schema findings, and records timestamps and file metadata without printing save values. Node is used for this investigation tool only.
 
 ```powershell
-$game = 'C:\path\to\Towers of Babble'
+$game = 'E:\SteamLibrary\steamapps\common\Towers of Babble'
 $save = Join-Path $env:USERPROFILE 'AppData\LocalLow\EHG\TowersOfBabble'
 node tools/phase1-probe.mjs $game $save 180
 ```
@@ -95,6 +95,10 @@ A local Node experiment used length buckets and sparse letter counts to search t
 3. Deliver the desktop MVP with manual rack entry, deterministic recommendations, sortable results, basic filters and explicit source status. Integrate a live provider once the timing and recognition checks pass. Measure latency and resource use alongside ordinary gameplay.
 4. Add verified quest predicates, effective scoring and building properties. Validate named in-game examples and add regressions when behavior differs. Add semantic search after a sanctioned data source and verified relationship fixtures are available. Keep advanced board, relic and multi-word strategy out of the MVP critical path.
 5. Prepare release assets after initial usability and compatibility checks. Include contributor docs, update guidance, automated builds and a license for original code once approved. Obtain publication authorization before creating a public repository.
+
+## Level word restrictions
+
+Read-only inspection of Steam build 27163748 verified the word checks in `GameController.WordRuleFail` and the player-visible descriptions in `LevelMods.Apply`. The companion models the minimum word length and base point total through its existing fields, plus the required letter, first and last letter types, repeated letters, and valuable letter counts through **Level modifiers**. The game treats Y as eligible for both vowel and consonant edge rules. Repeated letters can be separated, and each occurrence contributes separately to valuable letter counts. Tower and mod limits that need the current board or inventory remain gameplay checks.
 
 ## Third-party data and open questions
 

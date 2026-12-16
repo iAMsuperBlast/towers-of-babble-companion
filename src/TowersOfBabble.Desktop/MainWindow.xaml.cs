@@ -28,6 +28,10 @@ public partial class MainWindow : Window
             new("Mod", WordKind.Mod)
         };
         Kind.SelectedIndex = 0;
+        LevelStart.SelectedIndex = 0;
+        LevelEnd.SelectedIndex = 0;
+        LevelRepeat.SelectedIndex = 0;
+        LevelValue.SelectedIndex = 0;
         ready = true;
     }
 
@@ -208,6 +212,28 @@ public partial class MainWindow : Window
         OnInputChanged(sender, e);
     }
 
+    private void OnLevelModsChanged(object sender, RoutedEventArgs e)
+    {
+        if (!ready) return;
+        LevelModifierFilters.Header = ReadLevelRules() is null ? "Level modifiers" : "Level modifiers (active)";
+        OnInputChanged(sender, e);
+    }
+
+    private LevelWordRules? ReadLevelRules()
+    {
+        if (LevelStart.SelectedIndex <= 0 && LevelEnd.SelectedIndex <= 0 &&
+            LevelRepeat.SelectedIndex <= 0 && LevelValue.SelectedIndex <= 0 &&
+            string.IsNullOrWhiteSpace(LevelRequiredLetter.Text))
+            return null;
+
+        return new LevelWordRules(
+            LevelStart.SelectedValue as WordEdge? ?? WordEdge.Any,
+            LevelEnd.SelectedValue as WordEdge? ?? WordEdge.Any,
+            LevelRepeat.SelectedValue as RepeatedLetters? ?? RepeatedLetters.Any,
+            LevelValue.SelectedValue as ValuableLetters? ?? ValuableLetters.Any,
+            LevelRequiredLetter.Text);
+    }
+
     private void RefreshResults()
     {
         Results.ItemsSource = null;
@@ -231,7 +257,8 @@ public partial class MainWindow : Window
                 ReadNumber(MaxLength.Text, "Maximum length", 1),
                 ReadNumber(MinPoints.Text, "Minimum points", 0) ?? 0,
                 (Kind.SelectedItem as KindOption)?.Kind,
-                questPatterns);
+                questPatterns,
+                ReadLevelRules());
             IReadOnlyList<WordMatch> results = search.Find(rack, filters);
             Results.ItemsSource = results;
             ResultStatus.Text = results.Count == 0

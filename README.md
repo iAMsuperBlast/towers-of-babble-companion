@@ -8,8 +8,10 @@ The companion is designed to leave a role for the game's hint system. Search res
 
 - **Read Rack** fills in the letters from the visible, unstaged tiles when you click it. You can correct uncertain letters, skip them with **Ignore dots**, or type the rack yourself.
 - **Word search** updates as you type. Filter by starting, ending, or required letters, word length, base points, and word type. Use `?` as a planning wildcard.
-- **Upgrade shortcuts** add manually identified **Silver**, **Gold**, or **Diamond** letters to the **Contains** filter. **Add All Upgrades** combines the tiers into one filter.
+- **Contains** matches an exact sequence for plain text. A group of distinct letters such as `[SI]` matches S or I. A group with a repeat such as `[SSU]` requires two S’s and one U anywhere in the word. You can combine the sequence and both groups, as in `US [SSU] [PT]`.
+- **Upgrade shortcuts** add manually identified **Silver**, **Gold**, or **Diamond** letters to the bracket group of choices in **Contains**. **Add All Upgrades** combines the tiers.
 - **Quest filters** find individual words that fit patterns such as **Double pair**, **Vowel-heavy**, and **Palindrome**.
+- **Level modifiers** narrow results to the word rules shown by your current level. Set first and last letter types, repeat rules, valuable letters, and a required letter. Use **Min length** and **Min points** for level minimums.
 - **Always on top** keeps the companion above the game so you can check words on the same monitor without Alt+Tab. **Compact mode** shrinks it to a small, draggable bar you can move out of the way while you play. Double-click the bar or select **Restore** to reopen the full window. Both modes remember their own position while the app is open.
 
 ## Installation
@@ -55,6 +57,11 @@ A port can reuse the .NET 10 Core and Steam projects. A desktop app with manual 
 The companion's original source and documentation are licensed under [MIT-0](LICENSE). The standalone EXE includes runtime notices under **Licenses**. The ZIP includes them as text files. The companion reads game data from the player's own installation.
 
 ## Changelog
+
+### v1.1
+
+- Added manual filters for level modifiers that restrict which words can be submitted.
+- Updated the Contains filter to support repeated-letter requirements and added help for search filters and shortcuts.
 
 ### v1.0 (first public release)
 

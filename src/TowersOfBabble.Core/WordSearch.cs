@@ -33,7 +33,8 @@ public sealed record WordFilters(
     int? MaximumLength = null,
     int MinimumPoints = 0,
     WordKind? Kind = null,
-    QuestPattern QuestPatterns = QuestPattern.None);
+    QuestPattern QuestPatterns = QuestPattern.None,
+    LevelWordRules? LevelRules = null);
 
 public sealed record WordMatch(WordEntry Entry, string FlexibleLetters)
 {
@@ -52,7 +53,8 @@ public sealed class WordSearch
         wordsByLength = words.Select(entry =>
             {
                 LetterCount[] letters = CountLetters(entry.Word);
-                return new IndexedWord(entry, letters, GetQuestPatterns(entry.Word, letters));
+                return new IndexedWord(entry, letters, GetQuestPatterns(entry.Word, letters),
+                    letters.Length < entry.Length);
             })
             .ToLookup(word => word.Entry.Length);
     }
@@ -73,6 +75,7 @@ public sealed class WordSearch
         string prefix = NormalizeLetters(filters.Prefix);
         string suffix = NormalizeLetters(filters.Suffix);
         ContainsRule contains = ContainsRule.Parse(filters.Contains);
+        LevelWordRules? levelRules = filters.LevelRules?.Normalize();
         var available = new int[26];
         int flexible = 0;
         foreach (char tile in rack)
@@ -95,7 +98,8 @@ public sealed class WordSearch
                     (candidate.QuestPatterns & filters.QuestPatterns) != filters.QuestPatterns ||
                     !entry.Word.StartsWith(prefix, StringComparison.Ordinal) ||
                     !entry.Word.EndsWith(suffix, StringComparison.Ordinal) ||
-                    !contains.Matches(entry.Word))
+                    !contains.Matches(entry.Word) ||
+                    (levelRules is not null && !levelRules.Matches(entry.Word, candidate.HasRepeat)))
                 {
                     continue;
                 }
@@ -186,6 +190,7 @@ public sealed class WordSearch
         return true;
     }
 
-    private sealed record IndexedWord(WordEntry Entry, LetterCount[] Letters, QuestPattern QuestPatterns);
+    private sealed record IndexedWord(WordEntry Entry, LetterCount[] Letters, QuestPattern QuestPatterns,
+        bool HasRepeat);
     private readonly record struct LetterCount(int Index, int Count);
 }

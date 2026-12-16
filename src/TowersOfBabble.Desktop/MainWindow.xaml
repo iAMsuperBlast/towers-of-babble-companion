@@ -50,7 +50,8 @@
                     <Label Style="{StaticResource FieldLabel}" Content="_Rack" Target="{Binding ElementName=Rack}" />
                     <DockPanel>
                         <Button x:Name="ReadRack" DockPanel.Dock="Right" Content="Read Rack"
-                                Margin="8,0,0,0" Click="OnReadRack" />
+                                Margin="8,0,0,0" Click="OnReadRack"
+                                ToolTip="Read the visible, unstaged rack tiles from the game window." />
                         <TextBox x:Name="Rack" TextChanged="OnInputChanged" FontSize="22"
                                  CharacterCasing="Upper" MaxLength="64" />
                     </DockPanel>
@@ -61,61 +62,72 @@
                     <WrapPanel Margin="0,10,0,0">
                         <StackPanel Width="112" Margin="0,0,10,5">
                             <Label Style="{StaticResource FieldLabel}" Content="_Starts with" Target="{Binding ElementName=Prefix}" />
-                            <TextBox x:Name="Prefix" TextChanged="OnInputChanged" />
+                            <TextBox x:Name="Prefix" TextChanged="OnInputChanged"
+                                     ToolTip="Match this exact sequence at the start of the word." />
                         </StackPanel>
                         <StackPanel Width="112" Margin="0,0,10,5">
                             <Label Style="{StaticResource FieldLabel}" Content="_Ends with" Target="{Binding ElementName=Suffix}" />
-                            <TextBox x:Name="Suffix" TextChanged="OnInputChanged" />
+                            <TextBox x:Name="Suffix" TextChanged="OnInputChanged"
+                                     ToolTip="Match this exact sequence at the end of the word." />
                         </StackPanel>
                         <StackPanel Width="146" Margin="0,0,10,5">
                             <Label Style="{StaticResource FieldLabel}" Content="_Contains" Target="{Binding ElementName=ContainsLetters}" />
                             <TextBox x:Name="ContainsLetters" TextChanged="OnInputChanged"
-                                     ToolTip="Text matches an exact sequence. Letters in brackets match any single listed letter." />
+                                     ToolTip="Put an exact sequence first, then the bracket groups. For example, US [SSU] [PT] also requires P or T." />
                         </StackPanel>
                         <StackPanel Width="117" Margin="0,0,10,5">
                             <Label Style="{StaticResource FieldLabel}" Content="Word _type" Target="{Binding ElementName=Kind}" />
                             <ComboBox x:Name="Kind" Padding="8,5" DisplayMemberPath="Label"
-                                      SelectionChanged="OnInputChanged" />
+                                      SelectionChanged="OnInputChanged"
+                                      ToolTip="Filter by what the word creates. Mod includes action and quality modifiers." />
                         </StackPanel>
                         <StackPanel Width="81" Margin="0,0,10,5">
                             <Label Style="{StaticResource FieldLabel}" Content="Min length" Target="{Binding ElementName=MinLength}" />
-                            <TextBox x:Name="MinLength" Text="3" TextChanged="OnInputChanged" />
+                            <TextBox x:Name="MinLength" Text="3" TextChanged="OnInputChanged"
+                                     ToolTip="Include words with at least this many letters. The default is 3." />
                         </StackPanel>
                         <StackPanel Width="81" Margin="0,0,10,5">
                             <Label Style="{StaticResource FieldLabel}" Content="Max length" Target="{Binding ElementName=MaxLength}" />
-                            <TextBox x:Name="MaxLength" TextChanged="OnInputChanged" />
+                            <TextBox x:Name="MaxLength" TextChanged="OnInputChanged"
+                                     ToolTip="Include words up to this many letters. Leave blank to allow the full rack length." />
                         </StackPanel>
                         <StackPanel Width="81" Margin="0,0,0,5">
                             <Label Style="{StaticResource FieldLabel}" Content="Min points" Target="{Binding ElementName=MinPoints}" />
-                            <TextBox x:Name="MinPoints" TextChanged="OnInputChanged" />
+                            <TextBox x:Name="MinPoints" TextChanged="OnInputChanged"
+                                     ToolTip="Filter by base letter points before upgrades and bonuses." />
                         </StackPanel>
                     </WrapPanel>
+                    <TextBlock Foreground="#514B42" TextWrapping="Wrap"
+                               Text="Contains matches plain text as an exact sequence. [SI] means S or I. A group with repeats, like [SSU], needs two S’s and one U in any order." />
                     <WrapPanel Margin="0,8,0,0">
                         <StackPanel Margin="0,0,10,5" Orientation="Horizontal">
                             <TextBox x:Name="SilverLetters" Width="61" CharacterCasing="Upper" MaxLength="26"
-                                     AutomationProperties.Name="Silver letters" Background="#F0F2F4" />
+                                     AutomationProperties.Name="Silver letters" Background="#F0F2F4"
+                                     ToolTip="Enter the letters on your silver rack tiles." />
                             <Button Content="Add Silver" Tag="{x:Static core:UpgradeTier.Silver}"
                                     Click="OnAddUpgradeLetters" />
                         </StackPanel>
                         <StackPanel Margin="0,0,10,5" Orientation="Horizontal">
                             <TextBox x:Name="GoldLetters" Width="61" CharacterCasing="Upper" MaxLength="26"
-                                     AutomationProperties.Name="Gold letters" Background="#FFF2C5" />
+                                     AutomationProperties.Name="Gold letters" Background="#FFF2C5"
+                                     ToolTip="Enter the letters on your gold rack tiles." />
                             <Button Content="Add Gold" Tag="{x:Static core:UpgradeTier.Gold}"
                                     Click="OnAddUpgradeLetters" />
                         </StackPanel>
                         <StackPanel Margin="0,0,10,5" Orientation="Horizontal">
                             <TextBox x:Name="DiamondLetters" Width="61" CharacterCasing="Upper" MaxLength="26"
-                                     AutomationProperties.Name="Diamond letters" Background="#E1F4FA" />
+                                     AutomationProperties.Name="Diamond letters" Background="#E1F4FA"
+                                     ToolTip="Enter the letters on your diamond rack tiles." />
                             <Button Content="Add Diamond" Tag="{x:Static core:UpgradeTier.Diamond}"
                                     Click="OnAddUpgradeLetters" />
                         </StackPanel>
-                        <Button Content="Add All Upgrades" Margin="0,0,0,5" Click="OnAddUpgradeLetters" />
+                        <Button Content="Add All Upgrades" Margin="0,0,0,5" Click="OnAddUpgradeLetters"
+                                ToolTip="Add all upgraded letters as choices in Contains. A match needs any one of them." />
                     </WrapPanel>
-                    <TextBlock Foreground="#514B42" TextWrapping="Wrap"
-                               Text="Enter upgraded rack letters by tier. Brackets in Contains match any listed letter." />
                     <TextBlock x:Name="UpgradeStatus" Foreground="#514B42" TextWrapping="Wrap"
                                AutomationProperties.LiveSetting="Polite" />
-                    <Expander x:Name="QuestFilters" Header="Quest filters" Margin="0,5,0,0">
+                    <Expander x:Name="QuestFilters" Header="Quest filters" Margin="0,5,0,0"
+                              ToolTip="Find words that satisfy every selected quest pattern.">
                         <WrapPanel x:Name="QuestOptions" Margin="0,8,0,0">
                             <WrapPanel.Resources>
                                 <Style TargetType="CheckBox">
@@ -139,6 +151,61 @@
                             <CheckBox Content="Palindrome" Tag="{x:Static core:QuestPattern.Palindrome}"
                                       ToolTip="At least three letters. The spelling reads the same in both directions." />
                         </WrapPanel>
+                    </Expander>
+                    <Expander x:Name="LevelModifierFilters" Header="Level modifiers" Margin="0,5,0,0"
+                              ToolTip="Set the word restrictions shown by your current level.">
+                        <StackPanel Margin="0,8,0,0">
+                            <WrapPanel>
+                                <WrapPanel.Resources>
+                                    <Style TargetType="StackPanel">
+                                        <Setter Property="Margin" Value="0,0,10,5" />
+                                    </Style>
+                                    <Style TargetType="ComboBox">
+                                        <Setter Property="SelectedValuePath" Value="Tag" />
+                                        <EventSetter Event="SelectionChanged" Handler="OnLevelModsChanged" />
+                                    </Style>
+                                </WrapPanel.Resources>
+                                <StackPanel Width="113">
+                                    <Label Style="{StaticResource FieldLabel}" Content="First letter" Target="{Binding ElementName=LevelStart}" />
+                                    <ComboBox x:Name="LevelStart" ToolTip="The game accepts Y under both vowel and consonant rules.">
+                                        <ComboBoxItem Content="Any" Tag="{x:Static core:WordEdge.Any}" />
+                                        <ComboBoxItem Content="Vowel" Tag="{x:Static core:WordEdge.Vowel}" />
+                                        <ComboBoxItem Content="Consonant" Tag="{x:Static core:WordEdge.Consonant}" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Width="113">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Last letter" Target="{Binding ElementName=LevelEnd}" />
+                                    <ComboBox x:Name="LevelEnd" ToolTip="The game accepts Y under both vowel and consonant rules.">
+                                        <ComboBoxItem Content="Any" Tag="{x:Static core:WordEdge.Any}" />
+                                        <ComboBoxItem Content="Vowel" Tag="{x:Static core:WordEdge.Vowel}" />
+                                        <ComboBoxItem Content="Consonant" Tag="{x:Static core:WordEdge.Consonant}" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Width="128">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Repeated letters" Target="{Binding ElementName=LevelRepeat}" />
+                                    <ComboBox x:Name="LevelRepeat" ToolTip="The repeated letters can be anywhere in the word.">
+                                        <ComboBoxItem Content="Any" Tag="{x:Static core:RepeatedLetters.Any}" />
+                                        <ComboBoxItem Content="Required" Tag="{x:Static core:RepeatedLetters.Required}" />
+                                        <ComboBoxItem Content="Forbidden" Tag="{x:Static core:RepeatedLetters.Forbidden}" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Width="157">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Valuable letters" Target="{Binding ElementName=LevelValue}" />
+                                    <ComboBox x:Name="LevelValue" ToolTip="Counts letters by their base point value.">
+                                        <ComboBoxItem Content="Any" Tag="{x:Static core:ValuableLetters.Any}" />
+                                        <ComboBoxItem Content="One worth 2+ points" Tag="{x:Static core:ValuableLetters.OneWorthTwo}" />
+                                        <ComboBoxItem Content="One worth 3+ points" Tag="{x:Static core:ValuableLetters.OneWorthThree}" />
+                                        <ComboBoxItem Content="Two worth 2+ points" Tag="{x:Static core:ValuableLetters.TwoWorthTwo}" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Width="108">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Required letter" Target="{Binding ElementName=LevelRequiredLetter}" />
+                                    <TextBox x:Name="LevelRequiredLetter" MaxLength="1" CharacterCasing="Upper" TextChanged="OnLevelModsChanged" />
+                                </StackPanel>
+                            </WrapPanel>
+                            <TextBlock Foreground="#514B42" TextWrapping="Wrap"
+                                       Text="Use Min length and Min points above for level minimums." />
+                        </StackPanel>
                     </Expander>
                 </StackPanel>
             </Border>
