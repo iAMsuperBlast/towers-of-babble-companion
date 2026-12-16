@@ -1,0 +1,7 @@
+.dotnet/
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
