@@ -18,10 +18,19 @@ Check("flexible allocation stays deterministic", engine.Find("A??SS", new(Prefix
 Check("filters combine", Words(engine.Find("FORTAXE", new(Prefix: "F", Suffix: "T", Contains: "OR",
     MinimumLength: 4, MaximumLength: 4, MinimumPoints: 7, Kind: WordKind.Tower))), "FORT");
 Check("score filter", Words(engine.Find("FORTAXE", new(MinimumPoints: 10))), "AXE");
-Check("Contains matches any selected upgraded letter", Words(engine.Find("FORTAXE", new(Contains: "[FX]"))), "AXE FORT");
+Check("a bracket group of distinct letters matches any choice", Words(engine.Find("FORTAXE", new(Contains: "[FX]"))), "AXE FORT");
 Check("upgrades preserve existing Contains sequence", Words(engine.Find("FORTAXE", new(Contains: "OR [FX]"))), "FORT");
-Check("upgrade buttons add to one deduplicated group", ContainsRule.Parse("OR [F]").AddAnyLetters("XF").ToString(), "OR [FX]");
-Check("malformed upgrade filter", Throws<ArgumentException>(() => engine.Find("FORTAXE", new(Contains: "OR [F"))), true);
+Check("upgrade buttons preserve required letters and add to one deduplicated group",
+    ContainsRule.Parse("US [P] [SSU]").AddAnyLetters("TP").ToString(), "US [SSU] [PT]");
+Check("malformed choice filter", Throws<ArgumentException>(() => engine.Find("FORTAXE", new(Contains: "OR [F"))), true);
+Check("malformed required-letter filter", Throws<ArgumentException>(() => ContainsRule.Parse("[SSU")), true);
+var requiredSearch = new WordSearch(new[] { "SUSPECT", "SUIT", "SASS", "SUSS", "ISSUE" }
+    .Select(word => new WordEntry(word, WordKind.Tower, word.Length)));
+const string requiredRack = "SUSPECTSASSUIT";
+Check("required brackets count every occurrence regardless of order",
+    Words(requiredSearch.Find(requiredRack, new(Contains: "[uss]"))), "SUSPECT ISSUE SUSS");
+Check("required letters combine with a sequence and any upgraded letter",
+    Words(requiredSearch.Find(requiredRack, new(Contains: "US [SSU] [TP]"))), "SUSPECT");
 var upgrades = new RackUpgrades("AA", "EZ", "T");
 Check("silver shortcut", upgrades.LettersFor("TAAE", UpgradeTier.Silver), "A");
 Check("gold shortcut excludes upgrades absent from the rack", upgrades.LettersFor("TAAE", UpgradeTier.Gold), "E");
@@ -67,6 +76,44 @@ Check("quest checkboxes intersect with each other and other filters",
     Words(questSearch.Find("AABAALEVELSASS", combinedQuests)), "LEVEL");
 Check("ordinary score filter still narrows quest matches",
     Words(questSearch.Find("AABAALEVELSASS", combinedQuests with { MinimumPoints = 6 })), "");
+
+string[] levelWords = ["AXE", "FORT", "LEVEL", "OBOE", "RHYTHM", "SKY", "YAK", "YEY"];
+var levelSearch = new WordSearch(levelWords.Select(word => new WordEntry(word, WordKind.Tower, 10)));
+const string levelRack = "AXEFORTLEVELOBOERHYTHMSKYYAKYEY";
+Check("level consonant start includes Y",
+    Words(levelSearch.Find(levelRack, new(LevelRules: new(Start: WordEdge.Consonant)))),
+    "RHYTHM LEVEL FORT SKY YAK YEY");
+Check("level vowel start and end include Y",
+    Words(levelSearch.Find(levelRack, new(LevelRules: new(Start: WordEdge.Vowel, End: WordEdge.Vowel)))),
+    "OBOE AXE YEY");
+Check("level consonant end includes Y",
+    Words(levelSearch.Find(levelRack, new(LevelRules: new(End: WordEdge.Consonant)))),
+    "RHYTHM LEVEL FORT SKY YAK YEY");
+Check("level repetition includes separated letters",
+    Words(levelSearch.Find(levelRack, new(LevelRules: new(Repeat: RepeatedLetters.Required)))),
+    "RHYTHM LEVEL OBOE YEY");
+Check("level unique letters exclude all repeated letters",
+    Words(levelSearch.Find(levelRack, new(LevelRules: new(Repeat: RepeatedLetters.Forbidden)))),
+    "FORT AXE SKY YAK");
+Check("level letter rules apply alongside quests and search filters",
+    Words(levelSearch.Find(levelRack, new(Prefix: "L", Contains: "[EV]", MinimumLength: 5,
+        MinimumPoints: 10, QuestPatterns: QuestPattern.Palindrome,
+        LevelRules: new(Start: WordEdge.Consonant, RequiredLetter: "v")))),
+    "LEVEL");
+var valueSearch = new WordSearch(new[] { "AXE", "DAD", "ERE", "YEY" }
+    .Select(word => new WordEntry(word, WordKind.Tower, 10)));
+Check("level valuable letter rule uses base tile points",
+    Words(valueSearch.Find("AXEDADEREYEY", new(LevelRules: new(Value: ValuableLetters.OneWorthTwo)))),
+    "AXE DAD YEY");
+Check("level valuable letter threshold distinguishes two from three points",
+    Words(valueSearch.Find("AXEDADEREYEY", new(LevelRules: new(Value: ValuableLetters.OneWorthThree)))),
+    "AXE YEY");
+Check("level valuable letters count repeated tiles and flexible spellings",
+    Words(valueSearch.Find("EY?", new(LevelRules: new(Value: ValuableLetters.TwoWorthTwo)))), "YEY");
+Check("level valuable letters reject a single high-value tile",
+    Words(levelSearch.Find("AXE", new(LevelRules: new(Value: ValuableLetters.TwoWorthTwo)))), "");
+Check("level required-letter input accepts only one letter",
+    Throws<ArgumentException>(() => levelSearch.Find(levelRack, new(LevelRules: new(RequiredLetter: "AB")))), true);
 
 var (calibration, anchors) = DrawRack("LTUU", 2);
 var templates = anchors.Select((box, index) =>
